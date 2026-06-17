@@ -18,7 +18,7 @@ const redirectToLoginIfUnauthorized = (error: unknown) => {
 
   if (!isUnauthorized) return;
 
-  window.location.href = getLoginUrl();
+  console.warn("Unauthorized redirect disabled for APK"); return;
 };
 
 queryClient.getQueryCache().subscribe(event => {

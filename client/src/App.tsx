@@ -1,3 +1,5 @@
+import NotificationService from "./services/NotificationService";
+import NotificationService from "./services/NotificationService";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -27,6 +29,7 @@ function StoryApp() {
   useEffect(() => {
     // Disable body scroll on mount
     document.body.style.overflow = 'hidden';
+    NotificationService.initialize().catch(console.error);
     return () => {
       document.body.style.overflow = 'auto';
     };
